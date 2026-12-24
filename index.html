@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospitality Ops Dashboard</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Hospitality Ops Dashboard</h1><p>Inventory par levels &amp; weekly scheduling — sample data</p></header>
+<section class="cards">
+<div class="card"><span id="totalItems">0</span><label>Items tracked</label></div>
+<div class="card warn"><span id="lowCount">0</span><label>Low stock</label></div>
+<div class="card danger"><span id="criticalCount">0</span><label>Critical</label></div>
+<div class="card"><span id="staffCount">0</span><label>Staff scheduled</label></div>
+</section>
+<section><h2>Inventory</h2>
+<div class="controls"><input id="search" type="search" placeholder="Search items...">
+<select id="category"><option value="">All categories</option></select></div>
+<table><thead><tr><th>Item</th><th>Category</th><th>Stock</th><th>Par</th><th>Status</th><th>Reorder</th></tr></thead>
+<tbody id="inventoryBody"></tbody></table></section>
+<section><h2>Weekly Schedule</h2><div id="schedule"></div></section>
+<footer>Richard Foster Udoh — portfolio project, sample data only</footer>
+<script src="app.js"></script></body></html>

@@ -45,3 +45,21 @@ document.querySelector("#category").innerHTML='<option value="">All categories</
 document.querySelector("#search").addEventListener("input",renderInventory);
 document.querySelector("#category").addEventListener("change",renderInventory);
 renderInventory();renderSchedule();
+
+// Export the current reorder list (items below par) as a CSV file
+// that can be opened in Excel/Sheets or sent straight to a supplier.
+function exportReorderCSV(){
+ const rows=[["Item","Category","Stock","Par","Status","Reorder"]];
+ for(const i of inventory){
+  const reorder=Math.max(0,i.par-i.stock);
+  if(reorder>0) rows.push([i.item,i.category,i.stock,i.par,statusOf(i).toUpperCase(),reorder]);
+ }
+ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+ const blob=new Blob([csv],{type:"text/csv"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="reorder-list.csv";
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+document.querySelector("#exportCsv").addEventListener("click",exportReorderCSV);
